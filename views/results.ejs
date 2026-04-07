@@ -1,0 +1,46 @@
+<%- include("partials/header.ejs") %>
+
+<div class="card p-4 shadow-sm border-0 mb-4">
+    <h2 class="mb-4 text-info"><%= title %></h2>
+    
+    <% if (quotes.length === 0) { %>
+        <div class="alert alert-warning">No quotes found for your search criteria. Try again!</div>
+    <% } else { %>
+        <ul class="list-group list-group-flush">
+            <% for (let quote of quotes) { %>
+                <li class="list-group-item py-3">
+                    <blockquote class="blockquote mb-2">
+                        <p class="mb-0">"<%= quote.quote %>"</p>
+                    </blockquote>
+                    <figcaption class="blockquote-footer mt-0">
+                        <a href="#" id="<%= quote.authorId %>" class="author-link text-decoration-none fw-bold text-info">
+                            <%= quote.firstName %> <%= quote.lastName %>
+                        </a>
+                        <% if (quote.likes) { %>
+                            <span class="badge bg-secondary ms-2"><%= quote.likes %> Likes</span>
+                        <% } %>
+                    </figcaption>
+                </li>
+            <% } %>
+        </ul>
+    <% } %>
+</div>
+
+<div class="modal fade" id="authorModal" tabindex="-1" aria-labelledby="authorModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header bg-info text-white">
+                <h5 class="modal-title" id="authorModalLabel">Author Information</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div id="authorInfo" class="text-center"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include("partials/footer.ejs") %>
